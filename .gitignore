@@ -1,7 +1,7 @@
 .DS_Store
 node_modules
 /dist
-/random-ids-dist.zip
+/random-ids-*.zip
 
 # local env files
 .env.local
