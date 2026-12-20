@@ -1,5 +1,5 @@
 <template>
-  <v-row text-center wrap dense>
+  <v-row text-center wrap density="compact">
     <v-col cols="12" class="ml-auto">
 
       <v-list nav class="previous-values" :style="listStyle" density="compact">

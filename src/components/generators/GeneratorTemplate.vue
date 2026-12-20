@@ -1,10 +1,10 @@
 <template>
   <div>
     <v-card class="generator-card">
-      <v-container>
-        <v-row text-center wrap dense>
+      <v-container fluid>
+        <v-row text-center wrap density="compact">
           <v-col cols="12" sm="7">
-            <v-row dense class="generator-header">
+            <v-row density="compact" class="generator-header">
               <v-col cols="8">
                 <slot name="generatorName" />
               </v-col>
@@ -13,7 +13,7 @@
               </v-col>
             </v-row>
 
-            <v-row dense>
+            <v-row density="compact">
               <v-col cols="12" sm="5">
                 <v-btn large color="primary" @click="generateAndCopyToClip">
                   Generuj

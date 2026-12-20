@@ -5,7 +5,8 @@
         v-for="generator in activeGenerators()"
         :key="generator.type.__name"
         cols="12"
-        :lg="generator.size">
+        :lg="isSinglePage ? 8 : generator.size"
+        :offset-lg="isSinglePage ? 2 : 0">
         <component :is="generator.type" ref="generatorRefs"/>
       </v-col>
     </v-row>
@@ -31,20 +32,24 @@ import clipboard from '@/services/clipboard.js'
 import { EventBus } from '@/services/event-bus.js'
 import {useStore} from 'vuex'
 import {ref} from "vue";
+import { currentPage } from '@/pages.js'
 
 defineExpose({
   refreshAll
 })
 
 let allGenerators = [
-  { type: GeneratorPesel, size: 6 },
-  { type: GeneratorDO, size: 6 },
-  { type: GeneratorNip, size: 6 },
-  { type: GeneratorRegon, size: 6 },
-  { type: GeneratorPassport, size: 6 },
-  { type: GeneratorNrb, size: 6 },
-  { type: GeneratorUUID, size: 6 }
+  { id: 'pesel', type: GeneratorPesel, size: 6 },
+  { id: 'dowod', type: GeneratorDO, size: 6 },
+  { id: 'nip', type: GeneratorNip, size: 6 },
+  { id: 'regon', type: GeneratorRegon, size: 6 },
+  { id: 'paszport', type: GeneratorPassport, size: 6 },
+  { id: 'nrb', type: GeneratorNrb, size: 6 },
+  { id: 'uuid', type: GeneratorUUID, size: 6 }
 ]
+// podstrona pojedynczego generatora pokazuje tylko jego, strona główna wszystkie
+const page = currentPage()
+const isSinglePage = page.id !== 'all'
 const store = useStore()
 store.dispatch("loadConfiguration")
 
@@ -76,7 +81,7 @@ function validGenerators() {
 }
 
 function activeGenerators () {
-  return validGenerators()
+  return validGenerators().filter(g => !isSinglePage || g.id === page.id)
 }
 
 // function calculateTemplateResult () {

@@ -6,7 +6,8 @@
 
 // Styles
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
-import 'vuetify/styles'
+// core = styles without color pack and utility classes (precompiled, no Sass needed)
+import 'vuetify/styles/core'
 
 // Composables
 import {createVuetify} from 'vuetify'
@@ -28,7 +29,8 @@ const randomIdsDark = {
 
 export default createVuetify({
   theme: {
-    defaultTheme: 'dark',
+    // motyw zapamiętany przy przełączaniu (App.vue), ustawiony już w index.html
+    defaultTheme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
     // themes: {
     //   randomIdsDark,
     // },
@@ -36,6 +38,12 @@ export default createVuetify({
   locale: {
     locale: 'pl',
     messages: { pl }
+  },
+  defaults: {
+    // Vuetify 4 dropped the uppercase default for buttons; keep the previous look
+    VBtn: {
+      style: 'text-transform: uppercase;',
+    },
   },
   icons: {
     defaultSet: 'mdi',

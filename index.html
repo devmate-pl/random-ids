@@ -1,33 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl" data-theme="dark">
 
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
-    <title>Generator pesel, dowód osobisty, nip, regon</title>
-    <link rel="canonical" href="https://generatory.devmate.pl" />
+    <!--page:head-->
 
     <meta property="og:site_name" content="Generator danych testowych">
-    <meta property="og:title" content="Generator losowych identyfikatorów: PESEL, dowód osobisty, NIP, REGON.">
-    <meta property="og:description" content="Generuj losowe identyfikatory do testów: PESEL, numer dowodu osobistego, NIP, Regon i wiele innych. Szybkie i bezpieczne dane testowe dla programistów.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://generatory.devmate.pl">
+    <meta property="og:image" content="https://generatory.devmate.pl/logo.png">
     <meta property="og:locale" content="pl_PL">
-
-    <meta name="description" content="Generuj losowe identyfikatory do testów: PESEL, numer dowodu osobistego, NIP, Regon i wiele innych. Szybkie i bezpieczne dane testowe dla programistów."/>
     <meta name="keywords" content="generator pesel, generator nip, losowe dane testowe, dane do testów, dowód osobisty generator, fake data generator, pesel testowy, nip testowy, narzędzie dla programistów, testowanie aplikacji, random id generator"/>
     <meta name="robots" content="INDEX, FOLLOW"/>
     <meta name="RATING" content="GENERAL">
     <link rel="icon" href="/favicon.ico" />
+    <script>
+        // zapamiętany motyw (jasny/ciemny) ustawiany przed wyświetleniem strony
+        try { document.documentElement.dataset.theme = localStorage.getItem('random-ids-theme') || 'dark' } catch (e) {}
+    </script>
+
+
+    <style>
+        /* Statyczny opis strony - widoczny w HTML bez uruchamiania JavaScriptu (ważne dla wyszukiwarek) */
+        .info {
+            --info-bg: #121212;
+            --info-surface: #212121;
+            --info-text: rgba(255, 255, 255, 0.87);
+            --info-muted: rgba(255, 255, 255, 0.6);
+            --info-accent: #2196f3;
+            --info-border: rgba(255, 255, 255, 0.12);
+            background: var(--info-bg);
+            color: var(--info-text);
+            font-family: Roboto, sans-serif;
+            line-height: 1.6;
+            padding: 48px 16px 32px;
+        }
+        html[data-theme="light"] .info {
+            --info-bg: #f5f5f5;
+            --info-surface: #ffffff;
+            --info-text: rgba(0, 0, 0, 0.87);
+            --info-muted: rgba(0, 0, 0, 0.6);
+            --info-accent: #1867c0;
+            --info-border: rgba(0, 0, 0, 0.12);
+        }
+        .info__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .info h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            line-height: 1.3;
+            margin: 0 0 16px;
+        }
+        .info h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin: 0 0 8px;
+        }
+        .info p {
+            margin: 0 0 12px;
+        }
+        .info ul, .info ol {
+            margin: 0 0 12px;
+            padding-left: 22px;
+        }
+        .info code {
+            font-family: "Roboto Mono", monospace;
+            font-size: 0.92em;
+        }
+        .info a {
+            color: var(--info-accent);
+        }
+        .info__section {
+            margin-top: 40px;
+        }
+        .info__grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        .info__card {
+            background: var(--info-surface);
+            border: 1px solid var(--info-border);
+            border-radius: 4px;
+            padding: 20px;
+        }
+        .info__card p:last-child {
+            margin-bottom: 0;
+        }
+        .info__links {
+            columns: 2 260px;
+        }
+        .info__links li {
+            margin-bottom: 6px;
+        }
+        .info details {
+            border-bottom: 1px solid var(--info-border);
+            padding: 12px 0;
+        }
+        .info summary {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .info details p {
+            margin: 8px 0 0;
+        }
+        .info__footer {
+            border-top: 1px solid var(--info-border);
+            color: var(--info-muted);
+            font-size: 0.875rem;
+            margin-top: 40px;
+            padding-top: 16px;
+        }
+    </style>
 </head>
 
 <body>
 <noscript>
-    <strong>We're sorry but random-ids doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    <strong>Generator wymaga włączonej obsługi JavaScriptu. Włącz ją w przeglądarce, aby generować dane testowe.</strong>
 </noscript>
 <div id="app"></div>
+
+<section class="info" id="opis" aria-labelledby="opis-tytul">
+    <div class="info__inner">
+        <!--page:intro-->
+
+        <div class="info__section">
+            <h2>Jak korzystać z generatora?</h2>
+            <ol>
+                <li>Kliknij przycisk <strong>Generuj</strong> przy wybranym identyfikatorze. Nowa wartość od razu trafia do schowka.</li>
+                <li>Wklej ją (<code>Ctrl+V</code> / <code>Cmd+V</code>) w testowanym formularzu, skrypcie lub pliku z danymi.</li>
+                <li>Kliknij wygenerowaną wartość lub jedną z <strong>poprzednich wartości</strong>, aby ponownie skopiować ją do schowka.</li>
+                <li>Przyciskiem <strong>Ustawienia</strong> dopasujesz generator, np. wybierzesz płeć i wiek dla numeru PESEL albo bank dla numeru rachunku.</li>
+            </ol>
+        </div>
+
+        <!--page:generators-->
+
+        <div class="info__section">
+            <h2>Najczęstsze pytania</h2>
+            <details>
+                <summary>Czy wygenerowane numery należą do prawdziwych osób lub firm?</summary>
+                <p>
+                    Nie. Numery są losowane i nie pochodzą z żadnej bazy danych. Ponieważ mają poprawną strukturę,
+                    wylosowany numer może jednak przypadkiem pokrywać się z istniejącym. Dlatego używaj ich wyłącznie
+                    w środowiskach testowych i deweloperskich.
+                </p>
+            </details>
+            <details>
+                <summary>Do czego służą testowe numery PESEL, NIP czy REGON?</summary>
+                <p>
+                    Do testowania walidacji w formularzach, wypełniania testowych baz danych, testów automatycznych
+                    i integracyjnych, prezentacji aplikacji oraz sprawdzania, jak system zachowuje się dla różnych
+                    danych, np. dla osób w różnym wieku albo dla 9- i 14-cyfrowego numeru REGON.
+                </p>
+            </details>
+            <details>
+                <summary>Czy wygenerowane dane są gdzieś wysyłane lub zapisywane?</summary>
+                <p>
+                    Nie. Generator działa w całości w przeglądarce. W pamięci lokalnej przeglądarki zapisywane są
+                    tylko ustawienia generatorów, aby nie trzeba było ich wybierać przy każdej wizycie.
+                </p>
+            </details>
+            <details>
+                <summary>Czy mogę użyć tych numerów w prawdziwych dokumentach lub urzędach?</summary>
+                <p>
+                    Nie. Wygenerowane numery służą tylko do testowania oprogramowania. Posługiwanie się nimi jako
+                    prawdziwymi danymi, np. w celu wprowadzenia kogoś w błąd, jest niezgodne z prawem.
+                </p>
+            </details>
+            <details>
+                <summary>Czy korzystanie z generatora jest płatne?</summary>
+                <p>Nie. Generator jest darmowy i nie wymaga rejestracji ani logowania.</p>
+            </details>
+        </div>
+
+        <p class="info__footer">
+            Generator danych testowych · <a href="https://generatory.devmate.pl/">generatory.devmate.pl</a>
+            · <a href="https://github.com/devmate-pl/random-ids">kod źródłowy na GitHubie</a>
+        </p>
+    </div>
+</section>
+
 <script type="module" src="/src/main.js"></script>
 </body>
 
