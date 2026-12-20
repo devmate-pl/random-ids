@@ -14,7 +14,8 @@
         />
       </template>
 
-      <v-app-bar-title class="ml-10"><h1>{{ page.h1 }}</h1></v-app-bar-title>
+      <!-- jedyny nagłówek h1 jest w statycznym opisie (index.html), widocznym też bez JavaScriptu -->
+      <v-app-bar-title class="ml-10"><span class="app-title">{{ page.h1 }}</span></v-app-bar-title>
 
       <v-icon class="mr-2 switch-icon" :icon="mdiThemeLightDark" />
 
@@ -92,8 +93,9 @@
 .switch {
   margin-right: 10px;
 }
-h1 {
-  margin: 0;
+.app-title {
+  display: block;
+  font-weight: 700;
   font-size: 1.2rem;
   overflow: hidden;
   text-overflow: ellipsis;

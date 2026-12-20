@@ -41,7 +41,7 @@ const privacy = `
 
 function intro(page) {
   if (page.id === 'all') {
-    return `<h2 id="opis-tytul">Generator danych testowych: PESEL, NIP, REGON, dowód osobisty, paszport, NRB i UUID</h2>
+    return `<h1 id="opis-tytul">Generator danych testowych: PESEL, NIP, REGON, dowód osobisty, paszport, NRB i UUID</h1>
         <p>
             To darmowe narzędzie dla programistów, testerów i analityków, którzy potrzebują poprawnych formalnie
             identyfikatorów do testowania aplikacji, formularzy, baz danych i integracji. Każdy wygenerowany numer ma
@@ -50,7 +50,7 @@ function intro(page) {
         </p>${privacy}`
   }
   const c = generatorContent[page.id]
-  return `<h2 id="opis-tytul">${escape(page.h1)}</h2>${c.body}${c.uses}${privacy}`
+  return `<h1 id="opis-tytul">${escape(page.h1)}</h1>${c.body}${c.uses}${privacy}`
 }
 
 function generators(page) {
