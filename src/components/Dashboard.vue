@@ -1,8 +1,10 @@
 <template>
   <v-container>
     <v-row>
+      <!-- wszystkie generatory zostają zamontowane, żeby przy zmianie podstrony nie traciły wartości -->
       <v-col
-        v-for="generator in activeGenerators()"
+        v-for="generator in validGenerators()"
+        v-show="isVisible(generator)"
         :key="generator.type.__name"
         cols="12"
         :lg="isSinglePage ? 8 : generator.size"
@@ -21,8 +23,8 @@
 </template>
 
 <script setup>
-  import {ref} from "vue";
-  import { currentPage } from '@/pages.js'
+  import { computed, ref } from 'vue'
+  import { activePage as page } from '@/navigation.js'
   import clipboard from '@/services/clipboard.js'
   import { EventBus } from '@/services/event-bus.js'
   import utils from '@/services/utils.js'
@@ -48,8 +50,7 @@
     { id: 'uuid', type: GeneratorUUID, size: 6 }
   ]
   // podstrona pojedynczego generatora pokazuje tylko jego, strona główna wszystkie
-  const page = currentPage()
-  const isSinglePage = page.id !== 'all'
+  const isSinglePage = computed(() => page.value.id !== 'all')
 
   let snackbar = ref(false);
   let snackbarTimeout = 800;
@@ -75,8 +76,8 @@
     return allGenerators.filter(g => g.type)
   }
 
-  function activeGenerators () {
-    return validGenerators().filter(g => !isSinglePage || g.id === page.id)
+  function isVisible (generator) {
+    return !isSinglePage.value || generator.id === page.value.id
   }
 
   // function calculateTemplateResult () {

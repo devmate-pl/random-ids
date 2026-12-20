@@ -46,10 +46,11 @@
 
   import {ref} from "vue";
   import {useTheme} from 'vuetify'
-  import { currentPage, pages } from '@/pages.js'
+  import { installNavigation, activePage as page } from '@/navigation.js'
+  import { pages } from '@/pages.js'
   import Dashboard from './components/Dashboard.vue'
 
-  const page = currentPage()
+  installNavigation()
 
   // ikona "theme-light-dark" z Material Design Icons (Pictogrammers), licencja Apache 2.0
   // https://pictogrammers.com/library/mdi/icon/theme-light-dark/

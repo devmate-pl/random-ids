@@ -41,6 +41,7 @@ Wymagany Node.js i [pnpm](https://pnpm.io/).
 pnpm install    # instalacja zależności
 pnpm dev        # serwer deweloperski z hot reload (http://localhost:3000)
 pnpm build      # wersja produkcyjna w katalogu dist/
+pnpm build:zip  # wersja produkcyjna spakowana do random-ids-dist.zip
 pnpm test       # testy (Vitest)
 pnpm lint       # ESLint
 ```
