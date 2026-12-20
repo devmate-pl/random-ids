@@ -82,7 +82,6 @@
       },
       nextValue () {
         this.generatedValue = this.generateNextValue()
-        EventBus.emit('generated')
       },
       currentValue () {
         return this.generatedValue
@@ -97,7 +96,7 @@
 
 <style>
 .generated-value {
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--app-font-mono);
 }
 .generator-card {
   min-height: 230px;

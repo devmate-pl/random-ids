@@ -77,9 +77,9 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex'
   import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
   import nrbService from '@/services/generators/nrb.js'
+  import { getGeneratorSettings, updateGeneratorConfiguration } from '@/store/store.js'
 
   export default {
     name: 'NRB',
@@ -133,14 +133,13 @@
     },
 
     created () {
-      const loadedConfig = this.$store.getters.getGeneratorSettings(this.$options.name)
+      const loadedConfig = getGeneratorSettings(this.$options.name)
       if (loadedConfig) {
         this.currentSettings = loadedConfig
       }
     },
 
     methods: {
-      ...mapActions(['updateGeneratorConfiguration']),
       nextValue () {
         return this.currentSettings.showCountryCode === 'true' ? this.currentSettings.countryCode + nrbService.nrb(this.currentSettings.countryCode, this.currentSettings.bankId) : nrbService.nrb(this.currentSettings.countryCode, this.currentSettings.bankId);
       },
@@ -156,7 +155,7 @@
         this.currentSettings.bankId = this.editedSettings.bankId
         this.dialog = false
 
-        this.updateGeneratorConfiguration({ name: this.$options.name, config: this.currentSettings })
+        updateGeneratorConfiguration(this.$options.name, this.currentSettings)
       }
     }
   }

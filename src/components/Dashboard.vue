@@ -22,7 +22,6 @@
 
 <script setup>
   import {ref} from "vue";
-  import {useStore} from 'vuex'
   import { currentPage } from '@/pages.js'
   import clipboard from '@/services/clipboard.js'
   import { EventBus } from '@/services/event-bus.js'
@@ -51,8 +50,6 @@
   // podstrona pojedynczego generatora pokazuje tylko jego, strona główna wszystkie
   const page = currentPage()
   const isSinglePage = page.id !== 'all'
-  const store = useStore()
-  store.dispatch("loadConfiguration")
 
   let snackbar = ref(false);
   let snackbarTimeout = 800;
@@ -65,9 +62,6 @@
 
   // register events
   EventBus.on('clicked', someData => clipboardCopy(someData))
-  EventBus.on('generated', () => {
-  // calculateTemplateResult()
-  })
 
 
   function refreshAll() {

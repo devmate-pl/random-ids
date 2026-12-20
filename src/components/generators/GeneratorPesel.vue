@@ -93,10 +93,10 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex'
   import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
   import peselService from '@/services/generators/pesel.js'
   import utils from '@/services/utils.js'
+  import { getGeneratorSettings, updateGeneratorConfiguration } from '@/store/store.js'
 
   export default {
     name: 'PESEL',
@@ -142,14 +142,13 @@
     },
 
     created () {
-      const loadedConfig = this.$store.getters.getGeneratorSettings(this.$options.name)
+      const loadedConfig = getGeneratorSettings(this.$options.name)
       if (loadedConfig) {
         this.currentSettings = loadedConfig
       }
     },
 
     methods: {
-      ...mapActions(['updateGeneratorConfiguration']),
       nextValue () {
         const nextPesel = peselService.pesel(
           this.currentSettings.birthDate,
@@ -170,7 +169,7 @@
         this.currentSettings.sex = this.editSettings.sex
         this.dialog = false
 
-        this.updateGeneratorConfiguration({ name: this.$options.name, config: this.currentSettings })
+        updateGeneratorConfiguration(this.$options.name, this.currentSettings)
       },
       birthDateRules (a) {
         return !a || ((/^\d\d\d\d-\d\d-\d\d$/.test(a)) && !!utils.isDateValid(a)) || 'Data powinna byc w formacie yyyy-mm-dd z przedziału 1000-01-01 do 2999-12-31'

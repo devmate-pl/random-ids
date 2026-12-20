@@ -15,9 +15,9 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex'
   import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
   import regonService from '@/services/generators/regon.js'
+  import { getGeneratorSettings, updateGeneratorConfiguration } from '@/store/store.js'
 
   export default {
     name: 'REGON',
@@ -40,19 +40,18 @@
     },
 
     created () {
-      const loadedConfig = this.$store.getters.getGeneratorSettings(this.$options.name)
+      const loadedConfig = getGeneratorSettings(this.$options.name)
       if (loadedConfig) {
         this.currentSettings = loadedConfig
       }
     },
 
     methods: {
-      ...mapActions(['updateGeneratorConfiguration']),
       nextValue () {
         return this.currentSettings.regon9 ? regonService.regon9() : regonService.regon14()
       },
       saveOptions () {
-        this.updateGeneratorConfiguration({ name: this.$options.name, config: this.currentSettings })
+        updateGeneratorConfiguration(this.$options.name, this.currentSettings)
       }
     }
 

@@ -62,7 +62,7 @@
 }
 
 .list-item-content {
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--app-font-mono);
   text-align: right;
 }
 

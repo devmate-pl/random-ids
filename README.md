@@ -53,6 +53,11 @@ statyczny opis z `seo/content.js`) oraz `sitemap.xml`.
 
 [Vue 3](https://vuejs.org/), [Vuetify 4](https://vuetifyjs.com/), [Vite](https://vite.dev/), [Vitest](https://vitest.dev/).
 
+## Podziękowania
+
+Ikona przełącznika motywu: [Material Design Icons](https://pictogrammers.com/library/mdi/)
+(Pictogrammers), licencja [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ---
 
 Słowa kluczowe: generator PESEL, generator NIP, generator REGON, generator numeru
