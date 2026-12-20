@@ -1,22 +1,22 @@
 <template>
-  <v-row text-center wrap density="compact">
-    <v-col cols="12" class="ml-auto">
+  <v-row density="compact" text-center wrap>
+    <v-col class="ml-auto" cols="12">
 
-      <v-list nav class="previous-values" :style="listStyle" density="compact">
+      <v-list class="previous-values" density="compact" nav :style="listStyle">
         <v-list-subheader inset>POPRZEDNIE WARTOŚCI</v-list-subheader>
 
-        <v-list-item density="compact"
+        <v-list-item
           v-for="(prev, i) in previousValues"
           :key="prev + i"
-          :value="prev"
           color="primary"
+          density="compact"
+          :value="prev"
         >
           <v-list-item-title
-            v-text="prev"
             class="list-item-content"
             :title="titleFor(prev)"
             @click="clicked(prev)"
-          />
+          >{{ prev }}</v-list-item-title>
         </v-list-item>
 
       </v-list>
@@ -25,34 +25,34 @@
 </template>
 
 <script>
-import { EventBus } from '@/services/event-bus.js'
+  import { EventBus } from '@/services/event-bus.js'
 
-export default {
-  props: {
-    previousValues: {
-      type: Array,
-      required: true
+  export default {
+    props: {
+      previousValues: {
+        type: Array,
+        required: true
+      },
+      maxHeight: {
+        default: 160,
+        required: false,
+        type: Number
+      }
     },
-    maxHeight: {
-      default: 160,
-      required: false,
-      type: Number
-    }
-  },
-  computed: {
-    listStyle () {
-      return 'max-height: ' + this.maxHeight + 'px;'
-    }
-  },
-  methods: {
-    clicked (text) {
-      EventBus.emit('clicked', text)
+    computed: {
+      listStyle () {
+        return 'max-height: ' + this.maxHeight + 'px;'
+      }
     },
-    titleFor (prev) {
-      return '' + prev
+    methods: {
+      clicked (text) {
+        EventBus.emit('clicked', text)
+      },
+      titleFor (prev) {
+        return '' + prev
+      }
     }
   }
-}
 </script>
 
 <style>

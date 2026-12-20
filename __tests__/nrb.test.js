@@ -1,6 +1,6 @@
-import nrb from '@/services/generators/nrb.js'
-
 import { describe, expect, it } from 'vitest'
+
+import nrb from '@/services/generators/nrb.js'
 
 describe('nrb', () => {
   it('should generate 11 digits number', () => {

@@ -6,17 +6,17 @@ export default {
 
 function dowod () {
   const serial = utils.randomLetters(3)
-  const numbers = ('00000' + utils.rand(0, 99999).toString()).slice(-5)
+  const numbers = ('00000' + utils.rand(0, 99_999).toString()).slice(-5)
   const controlDigit = calculateControlDigit(serial, numbers)
   const seriaNumer = serial + controlDigit + numbers
   return {
     seria: serial,
     numer: '' + controlDigit + numbers,
-    seriaNumer: seriaNumer
+    seriaNumer
   }
 }
 
-var letterValues = {
+const letterValues = {
   A: 10,
   B: 11,
   C: 12,
@@ -46,7 +46,7 @@ var letterValues = {
 }
 
 function calculateControlDigit (serial, numbers) {
-  var controlDigit =
+  const controlDigit =
     7 * letterValues[serial[0]] +
     3 * letterValues[serial[1]] +
     1 * letterValues[serial[2]] +
@@ -55,6 +55,6 @@ function calculateControlDigit (serial, numbers) {
     1 * numbers[2] +
     7 * numbers[3] +
     3 * numbers[4]
-  var controlDigitLastDigit = controlDigit % 10
+  const controlDigitLastDigit = controlDigit % 10
   return controlDigitLastDigit
 }

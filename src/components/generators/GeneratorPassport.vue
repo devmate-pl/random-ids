@@ -4,7 +4,7 @@
       ref="commonTemplate"
       :generate-next-value="nextValue"
     >
-      <template v-slot:generatorName>
+      <template #generatorName>
         <p class="headline">
           Paszport
         </p>
@@ -14,23 +14,23 @@
 </template>
 
 <script>
-import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
-import passportService from '@/services/generators/passport.js'
+  import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
+  import passportService from '@/services/generators/passport.js'
 
-export default {
-  name: 'PASSPORT',
-  placeholder: 'passport',
+  export default {
+    name: 'PASSPORT',
+    placeholder: 'passport',
 
-  components: {
-    GeneratorTemplate
-  },
+    components: {
+      GeneratorTemplate
+    },
 
-  methods: {
-    nextValue () {
-      return passportService.passport()
+    methods: {
+      nextValue () {
+        return passportService.passport()
+      }
     }
   }
-}
 </script>
 
 <style>

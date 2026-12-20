@@ -14,9 +14,9 @@ function generatePesel (birthDateStr, sex) {
 
   const century = Math.floor(year / 100)
   const monthOffset = getMonthOffsetForPesel(century)
-  const monthWithOffset = parseInt(month) + parseInt(monthOffset)
+  const monthWithOffset = Number.parseInt(month) + Number.parseInt(monthOffset)
 
-  var randomPart = utils.rand(0, 9999)
+  let randomPart = utils.rand(0, 9999)
 
   if (sex === 'male' && (randomPart % 2 === 0)) {
     randomPart++
@@ -25,11 +25,11 @@ function generatePesel (birthDateStr, sex) {
   }
   const fourRandomDigits = ('0000' + randomPart.toString(10)).slice(-4)
 
-  var rawPesel = last2Digits(year) +
+  const rawPesel = last2Digits(year) +
         last2Digits(monthWithOffset) +
         last2Digits(day) +
         fourRandomDigits
-  var controlDigit = computePeselControlDigit(rawPesel)
+  const controlDigit = computePeselControlDigit(rawPesel)
   return rawPesel.concat(controlDigit)
 }
 
@@ -40,12 +40,9 @@ function prepareBirthday (birthDateStr, age) {
   if (age && age >= 1 && age <= 99) {
     const year = new Date().getFullYear() - age
     const month = utils.rand(1, new Date().getMonth() + 1)
-    let day
-    if (month !== new Date().getMonth() + 1) {
-      day = utils.rand(1, daysInMonth(year, month) + 1)
-    } else {
-      day = utils.rand(1, new Date().getDate())
-    }
+    const day = month === new Date().getMonth() + 1
+      ? utils.rand(1, new Date().getDate())
+      : utils.rand(1, daysInMonth(year, month) + 1)
     return `${year}-${month}-${day}`
   } else {
     const currentYear = new Date().getFullYear()
@@ -62,15 +59,15 @@ function daysInMonth (year, month) {
 }
 
 function last2Digits (number) {
-  var n = Math.floor(number % 100)
+  const n = Math.floor(number % 100)
   return ('00' + n.toString(10)).slice(-2)
 }
 
-var computePeselControlDigit = function (rawPesel) {
-  var peselDigits = rawPesel.split('').map(function (d) { return +d })
-  var weigths = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3]
+function computePeselControlDigit (rawPesel) {
+  const peselDigits = rawPesel.split('').map(function (d) { return +d })
+  const weigths = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3]
 
-  var sum1 = 0; var i
+  let sum1 = 0; let i
   for (i = 0; i < weigths.length; i += 1) {
     sum1 += weigths[i] * peselDigits[i]
   }
@@ -79,11 +76,7 @@ var computePeselControlDigit = function (rawPesel) {
 }
 
 function getMonthOffsetForPesel (century) {
-  switch (century) {
-    case 18: return 80
-    case 19: return 0
-    case 20: return 20
-    case 21: return 40
-    case 22: return 60
-  }
+  // stulecie urodzenia jest zakodowane w numerze miesiąca
+  const offsets = { 18: 80, 19: 0, 20: 20, 21: 40, 22: 60 }
+  return offsets[century]
 }

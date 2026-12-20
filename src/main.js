@@ -1,7 +1,7 @@
+import { createApp } from 'vue'
 import { registerPlugins } from '@/plugins'
 import store from '@/store/store'
 import App from './App.vue'
-import { createApp } from 'vue'
 
 const app = createApp(App)
 

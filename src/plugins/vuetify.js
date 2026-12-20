@@ -4,36 +4,18 @@
  * Framework documentation: https://vuetifyjs.com`
  */
 
-// Styles
-import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
-// core = styles without color pack and utility classes (precompiled, no Sass needed)
-import 'vuetify/styles/core'
-
 // Composables
 import {createVuetify} from 'vuetify'
+// Styles
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import { pl } from 'vuetify/locale'
-
-const randomIdsDark = {
-  dark: true,
-  colors: {
-    primary: '#018786',
-    accent: '#03DAC6',
-    secondary: '#03DAC6',
-    background: '#121212',
-    success: '#03DAC6',
-    info: '#2196F3',
-    warning: '#CF6679',
-    error: '#CF6679'
-  }
-}
+// core = styles without color pack and utility classes (precompiled, no Sass needed)
+import 'vuetify/styles/core'
 
 export default createVuetify({
   theme: {
     // motyw zapamiętany przy przełączaniu (App.vue), ustawiony już w index.html
     defaultTheme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
-    // themes: {
-    //   randomIdsDark,
-    // },
   },
   locale: {
     locale: 'pl',

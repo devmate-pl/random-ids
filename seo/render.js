@@ -1,11 +1,13 @@
 import { pages, SITE_URL } from '../src/pages.js'
 import { generatorContent } from './content.js'
 
-const escape = s => s
+function escape (s) {
+  return s
   .replaceAll('&', '&amp;')
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;')
+}
 
 function head(page) {
   const url = SITE_URL + page.path
@@ -95,7 +97,7 @@ export function renderPage(html, page) {
 
 /** Strona dla adresu URL (np. /generator-pesel/), domyślnie główna. */
 export function pageForUrl(url) {
-  const path = (url || '/').split(/[?#]/)[0].replace(/\/?(index\.html)?$/, '/')
+  const path = (url || '/').split(/[?#]/, 1)[0].replace(/\/?(index\.html)?$/, '/')
   return pages.find(p => p.path === path) ?? pages[0]
 }
 

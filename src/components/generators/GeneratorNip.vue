@@ -4,7 +4,7 @@
       ref="commonTemplate"
       :generate-next-value="nextValue"
     >
-      <template v-slot:generatorName>
+      <template #generatorName>
         <p class="headline">
           NIP
         </p>
@@ -14,23 +14,23 @@
 </template>
 
 <script>
-import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
-import nipService from '@/services/generators/nip.js'
+  import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
+  import nipService from '@/services/generators/nip.js'
 
-export default {
-  name: 'NIP',
-  placeholder: 'nip',
+  export default {
+    name: 'NIP',
+    placeholder: 'nip',
 
-  components: {
-    GeneratorTemplate
-  },
+    components: {
+      GeneratorTemplate
+    },
 
-  methods: {
-    nextValue () {
-      return nipService.nip()
+    methods: {
+      nextValue () {
+        return nipService.nip()
+      }
     }
   }
-}
 </script>
 
 <style>

@@ -1,13 +1,12 @@
+import {fileURLToPath, URL} from 'node:url'
+import Vue from '@vitejs/plugin-vue'
+import Fonts from 'unplugin-fonts/vite'
 // Plugins
 import Components from 'unplugin-vue-components/vite'
-import Vue from '@vitejs/plugin-vue'
-import Vuetify, {transformAssetUrls} from 'vite-plugin-vuetify'
-import Fonts from 'unplugin-fonts/vite'
-import Pages from './seo/vite-plugin-pages.js'
-
 // Utilities
 import {defineConfig} from 'vite'
-import {fileURLToPath, URL} from 'node:url'
+import Vuetify, {transformAssetUrls} from 'vite-plugin-vuetify'
+import Pages from './seo/vite-plugin-pages.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({

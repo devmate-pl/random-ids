@@ -6,7 +6,8 @@ export default {
 }
 
 function nrb (countryCode, bankId) {
-  const randomlyGeneratedPart = utils.rand(1000000000000000, 9999999999999999)
+  // 16 cyfr to więcej niż Number.MAX_SAFE_INTEGER, więc losowane jako tekst
+  const randomlyGeneratedPart = utils.rand(1, 10) + utils.randomDigits(15)
   bankId = joinBankNumber(bankId)
   const controlNumber = calculateProperControlNumber(countryCode, bankId, randomlyGeneratedPart)
   return controlNumber + '' + bankId + '' + randomlyGeneratedPart
@@ -18,11 +19,7 @@ function calculateProperControlNumber (countryCode, bankId, randomlyGeneratedPar
   const numberTranslated = translateLettersToNumbers(tempNumber)
   const mod = modulo(numberTranslated, 97)
   if (mod !== 1) {
-    if ((98 - mod) < 10) {
-      return '0' + (98 - mod)
-    } else {
-      return '' + (98 - mod)
-    }
+    return (98 - mod) < 10 ? '0' + (98 - mod) : '' + (98 - mod)
   }
   return baseControlNumber
 }
@@ -30,12 +27,8 @@ function calculateProperControlNumber (countryCode, bankId, randomlyGeneratedPar
 function translateLettersToNumbers (iban) {
   let sb = ''
   for (const ch in iban) {
-    const chat = iban.charCodeAt(ch)
-    if (chat < 64) {
-      sb += iban[ch]
-    } else {
-      sb += chat - 55
-    }
+    const chat = iban.codePointAt(ch)
+    sb += chat < 64 ? iban[ch] : chat - 55
   }
   return sb
 }
@@ -43,18 +36,14 @@ function translateLettersToNumbers (iban) {
 function modulo (dividend, divisor) {
   const partLength = 10
   while (dividend.length > partLength) {
-    const part = dividend.substring(0, partLength)
-    dividend = (part % divisor) + dividend.substring(partLength)
+    const part = dividend.slice(0, Math.max(0, partLength))
+    dividend = (part % divisor) + dividend.slice(Math.max(0, partLength))
   }
   return dividend % divisor
 }
 
 function joinBankNumber (bankId) {
-  if (bankId.toString().length !== 8) {
-    return bankId + '000' + bankIdControlNumber(bankId)
-  } else {
-    return bankId
-  }
+  return bankId.toString().length === 8 ? bankId : bankId + '000' + bankIdControlNumber(bankId)
 }
 
 function bankIdControlNumber (bankId) {

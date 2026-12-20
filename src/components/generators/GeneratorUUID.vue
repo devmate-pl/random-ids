@@ -4,7 +4,7 @@
       ref="commonTemplate"
       :generate-next-value="nextValue"
     >
-      <template v-slot:generatorName>
+      <template #generatorName>
         <p class="headline">
           UUID
         </p>
@@ -14,23 +14,23 @@
 </template>
 
 <script>
-import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
-import uuidService from '@/services/generators/uuid.js'
+  import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
+  import uuidService from '@/services/generators/uuid.js'
 
-export default {
-  name: 'UUID',
-  placeholder: 'uuid',
+  export default {
+    name: 'UUID',
+    placeholder: 'uuid',
 
-  components: {
-    GeneratorTemplate
-  },
+    components: {
+      GeneratorTemplate
+    },
 
-  methods: {
-    nextValue () {
-      return uuidService.uuidv4()
+    methods: {
+      nextValue () {
+        return uuidService.uuidv4()
+      }
     }
   }
-}
 </script>
 
 <style>

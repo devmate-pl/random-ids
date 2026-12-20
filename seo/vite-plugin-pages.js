@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pages } from '../src/pages.js'
 import { pageForUrl, renderPage, sitemap } from './render.js'
@@ -28,7 +28,7 @@ export default function pagesPlugin() {
       },
     },
     closeBundle() {
-      if (!isBuild) return
+      if (!isBuild) {return}
       const templatePath = join(outDir, 'index.html')
       const template = readFileSync(templatePath, 'utf8')
       for (const page of pages) {

@@ -22,7 +22,7 @@ function passport () {
     const passportNumberWeightSum = calculatePassportNumberWeightSum(randomPassportNumber)
     const passportWeightSum = passportLetterWeightSum + passportNumberWeightSum
     const passportControlSum = passportWeightSum % CONTROL_SUM_MODULO
-    const controlNumber = randomPassportNumber.substring(0, 1)
+    const controlNumber = randomPassportNumber.slice(0, 1)
     if (+controlNumber === +passportControlSum) {
       return `${WEIGHTS.get(firstLetterAsNumber)}${WEIGHTS.get(secondLetterAsNumber)}${randomPassportNumber}`
     }
@@ -30,7 +30,7 @@ function passport () {
 }
 
 function generatePassportNumbers () {
-  return ('0000000' + utils.rand(0, 10000000).toString(10)).slice(-7)
+  return ('0000000' + utils.rand(0, 10_000_000).toString(10)).slice(-7)
 }
 
 function calculatePassportLetterWeightSum (firstLetterAsNumber, secondLetterAsNumber) {
@@ -40,13 +40,13 @@ function calculatePassportLetterWeightSum (firstLetterAsNumber, secondLetterAsNu
 function calculatePassportNumberWeightSum (randomPassportNumber) {
   const passportNumber = getNumberWithoutControl(randomPassportNumber)
   let passportNumberWeightSum = 0
-  for (let i = 0; i < NUMBER_WEIGHTS.length; i++) {
-    const numberWeight = passportNumber[i] * NUMBER_WEIGHTS[i]
+  for (const [i, NUMBER_WEIGHT] of NUMBER_WEIGHTS.entries()) {
+    const numberWeight = passportNumber[i] * NUMBER_WEIGHT
     passportNumberWeightSum += numberWeight
   }
   return passportNumberWeightSum
 }
 
 function getNumberWithoutControl (randomPassportNumber) {
-  return randomPassportNumber.substring(1, 7)
+  return randomPassportNumber.slice(1, 7)
 }
