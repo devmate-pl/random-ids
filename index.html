@@ -28,6 +28,22 @@
             --v-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             --app-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
         }
+        /* miejsce na aplikację zarezerwowane przed jej zamontowaniem (v-app ma min-height 100dvh),
+           żeby statyczny opis nie mignął na górze strony; tło jak w motywie Vuetify */
+        html {
+            background: #121212;
+        }
+        html[data-theme="light"] {
+            background: #ffffff;
+        }
+        /* reset marginesu jak w Vuetify - jego CSS ładuje się dopiero z JavaScriptem */
+        body {
+            margin: 0;
+        }
+        #app {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
         /* Statyczny opis strony - widoczny w HTML bez uruchamiania JavaScriptu (ważne dla wyszukiwarek) */
         .info {
             --info-bg: #121212;
