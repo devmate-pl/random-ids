@@ -7,14 +7,8 @@
         </p>
       </template>
 
-      <template #settingsButton>
-        <v-btn @click.stop="openSettingsDialog">
-          Ustawienia
-        </v-btn>
-      </template>
-
       <template #currentSettings>
-        {{ currentBankName }}
+        <SettingsButton :label="currentBankName || 'Dowolny bank'" @click="openSettingsDialog" />
       </template>
     </GeneratorTemplate>
     <!-- settings dialog -->
@@ -77,6 +71,7 @@
 </template>
 
 <script>
+  import SettingsButton from '@/components/common/SettingsButton.vue'
   import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
   import nrbService from '@/services/generators/nrb.js'
   import { getGeneratorSettings, updateGeneratorConfiguration } from '@/store/store.js'
@@ -86,7 +81,8 @@
     placeholder: 'nrb',
 
     components: {
-      GeneratorTemplate
+      GeneratorTemplate,
+      SettingsButton
     },
 
     data: () => ({

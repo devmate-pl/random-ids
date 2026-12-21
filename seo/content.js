@@ -57,7 +57,7 @@ export const generatorContent = {
       <p>
         REGON to numer w krajowym rejestrze podmiotów gospodarki narodowej. Generator tworzy
         9-cyfrowy REGON (dla firm i instytucji) oraz 14-cyfrowy REGON (dla ich jednostek lokalnych).
-        Oba warianty mają poprawną cyfrę kontrolną. Między nimi przełączasz się przełącznikiem przy generatorze.
+        Oba warianty mają poprawną cyfrę kontrolną. Wariant wybierasz przyciskami <strong>9 cyfr</strong> i <strong>14 cyfr</strong> obok przycisku Generuj.
       </p>`,
     uses: `
       <p>

@@ -5,24 +5,21 @@
         <v-row density="compact" text-center wrap>
           <v-col cols="12" sm="7">
             <v-row class="generator-header" density="compact">
-              <v-col cols="8">
+              <v-col cols="12">
                 <slot name="generatorName" />
-              </v-col>
-
-              <v-col cols="4">
-                <slot name="settingsButton" />
               </v-col>
             </v-row>
 
             <v-row density="compact">
-              <v-col cols="12" sm="5">
+              <!-- ustawienia generatora (przycisk lub wybór wariantu) tuż obok przycisku Generuj -->
+              <v-col class="generator-actions" cols="12">
                 <v-btn color="primary" large @click="generateAndCopyToClip">
                   Generuj
                 </v-btn>
-              </v-col>
 
-              <v-col class="text--secondary body-2" cols="12" sm="7" style="text-align: end;">
-                <slot name="currentSettings" />
+                <div class="generator-settings">
+                  <slot name="currentSettings" />
+                </div>
               </v-col>
             </v-row>
 
@@ -103,5 +100,14 @@
 }
 .generator-header {
   min-height: 58px;
+}
+.generator-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* min-width: 0 pozwala skrócić długą nazwę banku wielokropkiem zamiast rozpychać kartę */
+.generator-settings {
+  min-width: 0;
 }
 </style>

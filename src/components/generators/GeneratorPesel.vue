@@ -7,14 +7,8 @@
         </p>
       </template>
 
-      <template #settingsButton>
-        <v-btn @click.stop="openSettingsDialog">
-          Ustawienia
-        </v-btn>
-      </template>
-
       <template #currentSettings>
-        {{ settingsSex }} {{ settingsAge }} {{ settingsBirthday }}
+        <SettingsButton :label="settingsSummary" @click="openSettingsDialog" />
       </template>
     </GeneratorTemplate>
 
@@ -93,6 +87,7 @@
 </template>
 
 <script>
+  import SettingsButton from '@/components/common/SettingsButton.vue'
   import GeneratorTemplate from '@/components/generators/GeneratorTemplate.vue'
   import peselService from '@/services/generators/pesel.js'
   import utils from '@/services/utils.js'
@@ -103,7 +98,8 @@
     placeholder: 'pesel',
 
     components: {
-      GeneratorTemplate
+      GeneratorTemplate,
+      SettingsButton
     },
 
     data: () => ({
@@ -124,6 +120,10 @@
     }),
 
     computed: {
+      // np. "M · Wiek: 40", bez żadnych ograniczeń "Dowolny"
+      settingsSummary () {
+        return [this.settingsSex, this.settingsAge, this.settingsBirthday].filter(Boolean).join(' · ') || 'Dowolny'
+      },
       settingsAge () {
         if (this.currentSettings.birthDate) return ''
         return this.currentSettings.age ? 'Wiek: ' + this.currentSettings.age : ''
