@@ -24,13 +24,22 @@ function head(page) {
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'PLN' },
   }
+  // nazwa witryny w wynikach Google (inaczej bierze ją z domeny devmate.pl, czyli LogViewFX)
+  const webSite = page.id === 'all' ? `
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Generator danych testowych',
+      alternateName: ['Generatory devmate.pl', 'generatory.devmate.pl'],
+      url: SITE_URL + '/',
+    })}</script>` : ''
   return `<title>${escape(page.title)}</title>
     <meta name="description" content="${escape(page.description)}"/>
     <link rel="canonical" href="${url}" />
     <meta property="og:title" content="${escape(page.title)}">
     <meta property="og:description" content="${escape(page.description)}">
     <meta property="og:url" content="${url}">
-    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>${webSite}`
 }
 
 const privacy = `
